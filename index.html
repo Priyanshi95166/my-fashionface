@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fashion Shop</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#fdf2f8',
+              100: '#fce7f3',
+              200: '#f9d5e8',
+              300: '#f7b7d6',
+              400: '#f18ab8',
+              500: '#ec4899',
+              600: '#db2777',
+              700: '#be185d',
+              800: '#9d174d',
+              900: '#831843',
+            },
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'serif'],
+            body: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+</head>
+<body class="min-h-screen bg-gradient-to-b from-brand-50 via-white to-slate-50 text-slate-900 font-body">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top nav -->
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between py-4 gap-4">
+          <!-- Logo -->
+          <a href="#" class="flex items-center gap-2">
+            <div class="h-9 w-9 rounded-full bg-gradient-to-tr from-brand-400 via-rose-300 to-amber-200 flex items-center justify-center shadow-sm">
+              <span class="text-xs font-semibold tracking-widest uppercase text-slate-800">FF</span>
+            </div>
+            <span class="font-display text-xl sm:text-2xl font-semibold tracking-tight text-slate-900">
+              Fashion<span class="text-brand-500">Face</span>
+            </span>
+          </a>
+
+          <!-- Search -->
+          <div class="hidden md:flex flex-1 justify-center px-4">
+            <div class="w-full max-w-md relative">
+              <input
+                type="text"
+                placeholder="Search dresses, jackets, sarees..."
+                class="w-full pl-4 pr-11 py-2.5 rounded-full bg-slate-50 border border-slate-200 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-300 focus:border-brand-300 transition"
+              />
+              <button
+                type="button"
+                class="absolute right-1.5 top-1.5 h-7 w-7 rounded-full bg-slate-900 text-white flex items-center justify-center text-xs"
+              >
+                🔍
+              </button>
+            </div>
+          </div>
+
+          <!-- Right icons -->
+          <div class="flex items-center gap-3">
+            <!-- Mobile search -->
+            <button
+              type="button"
+              class="md:hidden inline-flex items-center justify-center h-9 w-9 rounded-full bg-slate-100 border border-slate-200 text-slate-700"
+            >
+              🔍
+            </button>
+
+            <!-- Cart -->
+            <button
+              type="button"
+              class="relative inline-flex items-center justify-center h-9 w-9 rounded-full bg-slate-900 text-white"
+            >
+              <span class="text-lg">🛒</span>
+              <span
+                class="absolute -top-1 -right-1 inline-flex items-center justify-center text-[10px] font-semibold rounded-full px-1.5 py-0.5 bg-brand-500 text-white"
+              >
+                0
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Category nav -->
+        <nav class="pb-3 border-t border-slate-100 pt-2">
+          <ul class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+            <li>
+              <a href="#products" class="px-3 py-1.5 rounded-full bg-slate-900 text-white">
+                All
+              </a>
+            </li>
+            <li>
+              <a href="#winter" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                Winter
+              </a>
+            </li>
+            <li>
+              <a href="#men" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                Men
+              </a>
+            </li>
+            <li>
+              <a href="#women" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                Women
+              </a>
+            </li>
+            <li>
+              <a href="#kids" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                Kids
+              </a>
+            </li>
+            <li>
+              <a href="#traditional" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                Traditional
+              </a>
+            </li>
+            <li>
+              <a href="#western" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                Western
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="relative border-b border-slate-200 bg-gradient-to-r from-brand-50 via-white to-sky-50">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 grid lg:grid-cols-[1.1fr_minmax(0,1fr)] gap-10 items-center">
+        <!-- Text -->
+        <div class="space-y-6">
+          <p class="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.25em] text-slate-600">
+            New Arrivals • Spring Edit
+          </p>
+          <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight text-slate-900">
+            Everyday fashion,
+            <span class="text-brand-600">effortlessly styled</span>.
+          </h1>
+          <p class="text-sm sm:text-base text-slate-600 max-w-xl">
+            Discover winter layers, festive sarees, and modern silhouettes – all carefully curated to refresh your wardrobe.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a
+              href="#products"
+              class="inline-flex items-center justify-center px-5 py-2.5 rounded-full text-sm font-medium bg-slate-900 text-white shadow-sm hover:bg-slate-800 transition"
+            >
+              Shop the collection
+              <span class="ml-2 text-lg">→</span>
+            </a>
+            <a
+              href="#categories"
+              class="inline-flex items-center justify-center px-4 py-2.5 rounded-full text-sm font-medium border border-slate-300 text-slate-800 bg-white hover:bg-slate-50 transition"
+            >
+              Browse by category
+            </a>
+          </div>
+
+          <div class="flex items-center gap-6 pt-3 text-xs text-slate-600">
+            <div class="flex items-center gap-2">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+              <span>Free shipping over $49</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="h-1.5 w-1.5 rounded-full bg-sky-400"></span>
+              <span>Easy 7–day returns</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Image card -->
+        <div class="relative">
+          <div class="relative rounded-3xl overflow-hidden border border-slate-200 bg-white shadow-lg shadow-slate-200">
+            <div class="overflow-hidden group">
+              <img
+                src="three models.jpg"
+                alt="Models showcasing outfits"
+                class="w-full h-full object-cover transform group-hover:scale-105 transition duration-700 ease-out"
+              />
+            </div>
+            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/65 to-transparent p-4 flex items-end justify-between text-xs text-white">
+              <div>
+                <p class="font-medium">Spring 2026 Lookbook</p>
+                <p class="text-[11px] text-slate-100/90">Curated styles for every day.</p>
+              </div>
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-white/90 text-[11px] font-medium text-slate-900">
+                7 featured looks
+              </span>
+            </div>
+            <div class="absolute top-3 left-3">
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-white/90 text-[11px] font-medium text-slate-900">
+                New • Just In
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories (pills) -->
+    <section id="categories" class="py-8 sm:py-10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between mb-5">
+          <h2 class="font-display text-xl sm:text-2xl font-semibold text-slate-900">
+            Shop by category
+          </h2>
+          <a href="#products" class="hidden text-xs sm:inline-flex items-center gap-1 text-slate-600 hover:text-brand-600">
+            View all products
+            <span class="text-sm">→</span>
+          </a>
+        </div>
+
+        <div class="flex flex-wrap gap-2 text-xs sm:text-sm">
+          <a href="#winter" class="px-4 py-2 rounded-full bg-slate-100 text-slate-800 hover:bg-slate-200 transition">
+            Winter • Cozy layers
+          </a>
+          <a href="#men" class="px-4 py-2 rounded-full bg-slate-100 text-slate-800 hover:bg-slate-200 transition">
+            Men • Everyday basics
+          </a>
+          <a href="#women" class="px-4 py-2 rounded-full bg-slate-100 text-slate-800 hover:bg-slate-200 transition">
+            Women • Statement fits
+          </a>
+          <a href="#kids" class="px-4 py-2 rounded-full bg-slate-100 text-slate-800 hover:bg-slate-200 transition">
+            Kids • Playful & comfy
+          </a>
+          <a href="#traditional" class="px-4 py-2 rounded-full bg-slate-100 text-slate-800 hover:bg-slate-200 transition">
+            Traditional • Festive wear
+          </a>
+          <a href="#western" class="px-4 py-2 rounded-full bg-slate-100 text-slate-800 hover:bg-slate-200 transition">
+            Western • Night-out looks
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product grid -->
+    <main class="flex-1 pb-16">
+      <section id="products" class="py-4 sm:py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <h2 class="font-display text-xl sm:text-2xl font-semibold text-slate-900">
+                Featured products
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                A capsule of your best-selling pieces across categories.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+            <!-- Winter -->
+            <article
+              id="winter"
+              class="product group bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-1 transition"
+              data-name="Winter Wear"
+              data-price="50"
+            >
+              <div class="relative overflow-hidden">
+                <img
+                  src="winter.jpg"
+                  alt="Winter Jacket"
+                  class="w-full h-64 object-cover transform group-hover:scale-105 transition duration-500 ease-out"
+                />
+                <div class="absolute top-3 left-3">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-900/90 text-[11px] font-medium text-white">
+                    New
+                  </span>
+                </div>
+              </div>
+              <div class="p-4 sm:p-5 space-y-3">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <h3 class="font-medium text-slate-900 text-sm sm:text-base">
+                      Winter Jacket
+                    </h3>
+                    <p class="text-xs text-slate-600 mt-0.5">
+                      Insulated, water-resistant jacket for cold evenings.
+                    </p>
+                  </div>
+                  <p class="text-sm sm:text-base font-semibold text-slate-900">
+                    $50
+                  </p>
+                </div>
+                <div class="flex items-center justify-between text-[11px] text-slate-500">
+                  <span>Warm • Relaxed fit</span>
+                  <span>In stock</span>
+                </div>
+                <div class="pt-1 flex gap-2">
+                  <button
+                    onclick="addToCart(this)"
+                    class="flex-1 inline-flex items-center justify-center px-3 py-2 rounded-full text-xs sm:text-sm font-medium bg-slate-900 text-white hover:bg-slate-800 transition"
+                  >
+                    Add to Cart
+                  </button>
+                  <button
+                    class="order-now inline-flex items-center justify-center px-3 py-2 rounded-full text-xs sm:text-sm font-medium border border-slate-300 text-slate-800 hover:bg-slate-50 transition"
+                  >
+                    Order Now
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Men's Wear -->
+            <article
+              id="men"
+              class="product group bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-1 transition"
+              data-name="Men's Wear"
+              data-price="30"
+            >
+              <div class="relative overflow-hidden">
+                <img
+                  src="men t-shirt.jpg"
+                  alt="Men's Shirt"
+                  class="w-full h-64 object-cover transform group-hover:scale-105 transition duration-500 ease-out"
+                />
+                <div class="absolute top-3 left-3">
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-white/90 text-[11px] font-medium text-slate-900">
+                    Bestseller
+                  </span>
+                </div>
+              </div>
+              <div class="p-4 sm:p-5 space-y-3">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <h3 class="font-medium text-slate-900 text-sm sm:text-base">
+                      Men's Shirt
+                    </h3>
+                    <p class="text-xs text-slate-600 mt-0.5">
+                      Everyday cotton tee that pairs with any look.
+                    </p>
+                  </div>
+                  <p class="text-sm sm:text-base font-semibold text-slate-900">
+                    $30
+                  </p>
+                </div>
+                <div class="flex items-center justify-between text-[11px] text-slate-500">
+                  <span>Soft cotton</span>
+                  <span>4 colors</span>
+                </div>
+                <div class="pt-1 flex gap-2">
+                  <button
+                    onclick="addToCart(this)"
+                    class="flex-1 inline-flex items-center justify-center px-3 py-2 rounded-full text-xs sm:text-sm font-medium bg-slate-900 text-white hover:bg-slate-800 transition"
+                  >
+                    Add to Cart
+                  </button>
+                  <button
+                    class="order-now inline-flex items-center justify-center px-3 py-2 rounded-full text-xs sm:text-sm font-medium border border-slate-300 text-slate-800 hover:bg-slate-50 transition"
+                  >
+                    Order Now
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Women's Dress -->
+            <article
+              id="women"
+              class="product group bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-1 transition"
+              data-name="Western Wear"
+              data-price="40"
+            >
+              <div class="relative overflow-hidden">
+                <img
+                  src="western.jpg"
+                  alt="Women's Dress"
+                  class="w-full h-64 object-cover transform group-hover:scale-105 transition duration-500 ease-out"
+                />
+                <div class="absolute top-3 left-3">
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-slate-900/90 text-[11px] font-medium text-white">
+                    Trending
+                  </span>
+                </div>
+              </div>
+              <div class="p-4 sm:p-5 space-y-3">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <h3 class="font-medium text-slate-900 text-sm sm:text-base">
+                      Women's Dress
+                    </h3>
+                    <p class="text-xs text-slate-600 mt-0.5">
+                      Flowy silhouette made for evenings and events.
+                    </p>
+                  </div>
+                  <p class="text-sm sm:text-base font-semibold text-slate-900">
+                    $40
+                  </p>
+                </div>
+                <div class="flex items-center justify-between text-[11px] text-slate-500">
+                  <span>Lightweight</span>
+                  <span>XS – XL</span>
+                </div>
+                <div class="pt-1 flex gap-2">
+                  <button
+                    onclick="addToCart(this)"
+                    class="flex-1 inline-flex items-center justify-center px-3 py-2 rounded-full text-xs sm:text-sm font-medium bg-slate-900 text-white hover:bg-slate-800 transition"
+                  >
+                    Add to Cart
+                  </button>
+                  <button
+                    class="order-now inline-flex items-center justify-center px-3 py-2 rounded-full text-xs sm:text-sm font-medium border border-slate-300 text-slate-800 hover:bg-slate-50 transition"
+                  >
+                    Order Now
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Traditional Kurti -->
+            <article
+              id="traditional"
+              class="product group bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-1 transition"
+              data-name="Traditional Wear"
+              data-price="40"
+            >
+              <div class="relative overflow-hidden">
+                <img
+                  src="traditional.jpg"
+                  alt="Traditional Kurti"
+                  class="w-full h-64 object-cover transform group-hover:scale-105 transition duration-500 ease-out"
+                />
+                <div class="absolute top-3 left-3">
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-white/90 text-[11px] font-medium text-slate-900">
+                    Festive
+                  </span>
+                </div>
+              </div>
+              <div class="p-4 sm:p-5 space-y-3">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <h3 class="font-medium text-slate-900 text-sm sm:text-base">
+                      Traditional Kurti
+                    </h3>
+                    <p class="text-xs text-slate-600 mt-0.5">
+                      Embroidered kurti ready for festive occasions.
+                    </p>
+                  </div>
+                  <p class="text-sm sm:text-base font-semibold text-slate-900">
+                    $40
+                  </p>
+                </div>
+                <div class="flex items-center justify-between text-[11px] text-slate-500">
+                  <span>Rich detailing</span>
+                  <span>Limited stock</span>
+                </div>
+                <div class="pt-1 flex gap-2">
+                  <button
+                    onclick="addToCart(this)"
+                    class="flex-1 inline-flex items-center justify-center px-3 py-2 rounded-full text-xs sm:text-sm font-medium bg-slate-900 text-white hover:bg-slate-800 transition"
+                  >
+                    Add to Cart
+                  </button>
+                  <button
+                    class="order-now inline-flex items-center justify-center px-3 py-2 rounded-full text-xs sm:text-sm font-medium border border-slate-300 text-slate-800 hover:bg-slate-50 transition"
+                  >
+                    Order Now
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Kids Hoodie -->
+            <article
+              id="kids"
+              class="product group bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-1 transition"
+              data-name="Kids Wear"
+              data-price="35"
+            >
+              <div class="relative overflow-hidden">
+                <img
+                  src="kids.jpg"
+                  alt="Kids' Hoodie"
+                  class="w-full h-64 object-cover transform group-hover:scale-105 transition duration-500 ease-out"
+                />
+                <div class="absolute top-3 left-3">
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-slate-900/90 text-[11px] font-medium text-white">
+                    Cozy
+                  </span>
+                </div>
+              </div>
+              <div class="p-4 sm:p-5 space-y-3">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <h3 class="font-medium text-slate-900 text-sm sm:text-base">
+                      Kids' Hoodie
+                    </h3>
+                    <p class="text-xs text-slate-600 mt-0.5">
+                      Soft hoodie built for play and comfort.
+                    </p>
+                  </div>
+                  <p class="text-sm sm:text-base font-semibold text-slate-900">
+                    $35
+                  </p>
+                </div>
+                <div class="flex items-center justify-between text-[11px] text-slate-500">
+                  <span>Age 4–12</span>
+                  <span>Machine washable</span>
+                </div>
+                <div class="pt-1 flex gap-2">
+                  <button
+                    onclick="addToCart(this)"
+                    class="flex-1 inline-flex items-center justify-center px-3 py-2 rounded-full text-xs sm:text-sm font-medium bg-slate-900 text-white hover:bg-slate-800 transition"
+                  >
+                    Add to Cart
+                  </button>
+                  <button
+                    class="order-now inline-flex items-center justify-center px-3 py-2 rounded-full text-xs sm:text-sm font-medium border border-slate-300 text-slate-800 hover:bg-slate-50 transition"
+                  >
+                    Order Now
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Men T-Shirt -->
+            <article
+              class="product group bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-1 transition"
+              data-name="Men's Wear 2"
+              data-price="35"
+            >
+              <div class="relative overflow-hidden">
+                <img
+                  src="men.jpg"
+                  alt="Men T-Shirt"
+                  class="w-full h-64 object-cover transform group-hover:scale-105 transition duration-500 ease-out"
+                />
+                <div class="absolute top-3 left-3">
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-white/90 text-[11px] font-medium text-slate-900">
+                    Essential
+                  </span>
+                </div>
+              </div>
+              <div class="p-4 sm:p-5 space-y-3">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <h3 class="font-medium text-slate-900 text-sm sm:text-base">
+                      Men T-Shirt
+                    </h3>
+                    <p class="text-xs text-slate-600 mt-0.5">
+                      Everyday staple tee with a clean look.
+                    </p>
+                  </div>
+                  <p class="text-sm sm:text-base font-semibold text-slate-900">
+                    $35
+                  </p>
+                </div>
+                <div class="flex items-center justify-between text-[11px] text-slate-500">
+                  <span>Breathable</span>
+                  <span>Classic fit</span>
+                </div>
+                <div class="pt-1 flex gap-2">
+                  <button
+                    onclick="addToCart(this)"
+                    class="flex-1 inline-flex items-center justify-center px-3 py-2 rounded-full text-xs sm:text-sm font-medium bg-slate-900 text-white hover:bg-slate-800 transition"
+                  >
+                    Add to Cart
+                  </button>
+                  <button
+                    class="order-now inline-flex items-center justify-center px-3 py-2 rounded-full text-xs sm:text-sm font-medium border border-slate-300 text-slate-800 hover:bg-slate-50 transition"
+                  >
+                    Order Now
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Women's Saree -->
+            <article
+              class="product group bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-1 transition"
+              data-name="Saree"
+              data-price="35"
+            >
+              <div class="relative overflow-hidden">
+                <img
+                  src="download.jpg"
+                  alt="Women's Saree"
+                  class="w-full h-64 object-cover transform group-hover:scale-105 transition duration-500 ease-out"
+                />
+                <div class="absolute top-3 left-3">
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-slate-900/90 text-[11px] font-medium text-white">
+                    Limited
+                  </span>
+                </div>
+              </div>
+              <div class="p-4 sm:p-5 space-y-3">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <h3 class="font-medium text-slate-900 text-sm sm:text-base">
+                      Women's Saree
+                    </h3>
+                    <p class="text-xs text-slate-600 mt-0.5">
+                      Luxurious saree with intricate detailing.
+                    </p>
+                  </div>
+                  <p class="text-sm sm:text-base font-semibold text-slate-900">
+                    $35
+                  </p>
+                </div>
+                <div class="flex items-center justify-between text-[11px] text-slate-500">
+                  <span>Occasion wear</span>
+                  <span>Few left</span>
+                </div>
+                <div class="pt-1 flex gap-2">
+                  <button
+                    onclick="addToCart(this)"
+                    class="flex-1 inline-flex items-center justify-center px-3 py-2 rounded-full text-xs sm:text-sm font-medium bg-slate-900 text-white hover:bg-slate-800 transition"
+                  >
+                    Add to Cart
+                  </button>
+                  <button
+                    class="order-now inline-flex items-center justify-center px-3 py-2 rounded-full text-xs sm:text-sm font-medium border border-slate-300 text-slate-800 hover:bg-slate-50 transition"
+                  >
+                    Order Now
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cart sidebar -->
+      <aside
+        id="cart"
+        class="fixed bottom-4 right-4 w-64 sm:w-72 bg-white border border-slate-200 rounded-3xl shadow-lg p-4 sm:p-5 space-y-3 text-sm text-slate-900 hidden md:block"
+      >
+        <div class="flex items-center justify-between mb-1">
+          <h2 class="font-display text-base font-semibold">Shopping Cart</h2>
+          <span class="text-xs text-slate-500">Auto-updated</span>
+        </div>
+        <ul id="cart-items" class="space-y-2 max-h-48 overflow-y-auto text-xs sm:text-sm text-slate-800">
+          <!-- Items added by script.js -->
+        </ul>
+        <div class="flex items-center justify-between pt-1 border-t border-slate-200 mt-2">
+          <p class="text-xs text-slate-500">Total</p>
+          <p class="text-sm sm:text-base font-semibold text-slate-900">
+            $<span id="total">0</span>
+          </p>
+        </div>
+        <button
+          type="button"
+          class="mt-2 w-full inline-flex items-center justify-center px-3 py-2 rounded-full text-xs sm:text-sm font-medium bg-slate-900 text-white hover:bg-slate-800 transition"
+        >
+          Checkout
+        </button>
+      </aside>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 bg-white mt-6">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <div class="grid sm:grid-cols-3 gap-6 text-xs sm:text-sm text-slate-700">
+          <div>
+            <h3 class="font-display text-sm font-semibold text-slate-900 mb-2">
+              FashionFace
+            </h3>
+            <p class="text-xs text-slate-600">
+              A curated destination for winter layers, festive sarees, and everyday style.
+            </p>
+          </div>
+          <div>
+            <h4 class="font-semibold text-slate-900 mb-2 text-xs uppercase tracking-[0.2em]">
+              Quick Links
+            </h4>
+            <ul class="space-y-1">
+              <li><a href="#products" class="hover:text-brand-600 transition">Shop</a></li>
+              <li><a href="#categories" class="hover:text-brand-600 transition">Categories</a></li>
+              <li><a href="#" class="hover:text-brand-600 transition">About</a></li>
+              <li><a href="#" class="hover:text-brand-600 transition">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-semibold text-slate-900 mb-2 text-xs uppercase tracking-[0.2em]">
+              Connect
+            </h4>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                class="h-8 w-8 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center hover:bg-slate-200 transition text-xs"
+              >
+                f
+              </button>
+              <button
+                type="button"
+                class="h-8 w-8 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center hover:bg-slate-200 transition text-xs"
+              >
+                in
+              </button>
+              <button
+                type="button"
+                class="h-8 w-8 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center hover:bg-slate-200 transition text-xs"
+              >
+                Ⓧ
+              </button>
+              <button
+                type="button"
+                class="h-8 w-8 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center hover:bg-slate-200 transition text-xs"
+              >
+                📸
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-5 border-t border-slate-200 pt-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500">
+          <p>© 2026 FashionFace. All rights reserved.</p>
+          <div class="flex items-center gap-3">
+            <a href="#" class="hover:text-brand-600 transition">Privacy</a>
+            <a href="#" class="hover:text-brand-600 transition">Terms</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Existing JS (cart logic) -->
+  <script src="script.js"></script>
+</body>
+</html>
